@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% set progress = progress %}
+{% block title %}Practice {{ practice_num }} of {{ total }}{% endblock %}
+{% block content %}
+<div class="mb-s2 d-flex justify-content-between align-items-center">
+  <span class="label-pill" style="margin-bottom:0;">Practice {{ practice_num }} of {{ total }}</span>
+  <span class="progress-label">{{ progress }}% complete</span>
+</div>
+
+<div class="row gx-4">
+  <!-- Index Sidebar -->
+  <div class="col-md-3">
+    <div class="sidebar-panel">
+      <p class="section-heading">Learn</p>
+      <ul class="lesson-index">
+        {% for l in all_lessons %}
+        <li data-step="{{ l.id }}">
+          <a href="{{ url_for('learn', lesson_num=l.id) }}">{{ l.name }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+      <hr class="index-divider">
+      <p class="section-heading">Practice</p>
+      <ul class="lesson-index">
+        {% for p in all_practice %}
+        <li data-step="{{ p.id }}" class="{% if p.id == practice_num %}active{% endif %}">
+          <a href="{{ url_for('practice', practice_num=p.id) }}">{{ p.answer_name }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <!-- Practice Content -->
+  <div class="col-md-9">
+    <div class="card-main">
+      <div class="content-body">
+        <p class="muted-text">Choose your answer — then advance to see the reveal</p>
+
+        <div class="thought-bubble">{{ practice.scenario }}</div>
+
+        <p class="section-heading mt-s2">Choose the distortion:</p>
+
+        <form method="POST" action="{{ url_for('practice_reveal', practice_num=practice_num) }}" id="practice-form">
+          {% for opt in options %}
+          <label class="answer-option" id="opt-{{ opt.label }}">
+            <input type="radio" name="answer" value="{{ opt.label }}" onchange="selectOpt('{{ opt.label }}')"/>
+            <span class="opt-label">{{ opt.label }}</span>
+            <span class="body-text">{{ opt.text }}</span>
+          </label>
+          {% endfor %}
+        </form>
+      </div>
+
+      <div class="mt-s4 d-flex justify-content-between">
+        {% if practice_num > 1 %}
+          <a href="{{ url_for('practice', practice_num=practice_num-1) }}" class="btn-secondary-custom">&larr; Back</a>
+        {% else %}
+          <a href="{{ url_for('learn', lesson_num=3) }}" class="btn-secondary-custom">&larr; Back</a>
+        {% endif %}
+        <button type="submit" form="practice-form" class="btn-primary-custom" id="reveal-btn">SEE ANSWER &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function selectOpt(label) {
+  $('.answer-option').removeClass('selected');
+  $('#opt-' + label).addClass('selected');
+}
+</script>
+{% endblock %}

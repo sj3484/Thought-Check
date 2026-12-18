@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% set progress = progress %}
+{% block title %}Quiz — Question {{ question_num }} — Not Quite{% endblock %}
+{% block content %}
+<div class="mb-s2 d-flex justify-content-between align-items-center">
+  <span class="label-pill" style="margin-bottom:0;">Quiz — Question {{ question_num }} of {{ total }}</span>
+  <span class="progress-label">{{ progress }}% complete</span>
+</div>
+
+<div class="row gx-4">
+  <!-- Quiz Index Sidebar -->
+  <div class="col-md-3">
+    <div class="sidebar-panel">
+      <p class="section-heading">Quiz Progress</p>
+      <ul class="lesson-index">
+        {% for q in all_quiz %}
+        {% set ans = quiz_answers.get(q.id|string, {}) %}
+        <li data-step="{{ q.id }}" class="{% if q.id == question_num %}active{% elif ans %}{% if ans.correct %}done{% else %}wrong-item{% endif %}{% endif %}">
+          <a href="{{ url_for('quiz', question_num=q.id) }}">Question {{ q.id }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <!-- Incorrect Content -->
+  <div class="col-md-9">
+    <div class="card-main">
+      <div class="content-body">
+        <div class="feedback-wrong">
+          <span class="wrong-badge">Not quite. You chose: <em>{{ explanation.get('chosen', chosen) }}</em></span>
+        </div>
+
+        <div class="thought-bubble">{{ question.scenario }}</div>
+
+        {% if explanation %}
+        <div class="mt-s2">
+          <p class="section-heading">Why not {{ explanation.chosen }}?</p>
+          <p class="body-text">{{ explanation.why_not }}</p>
+        </div>
+        {% endif %}
+
+        <div class="feedback-correct mt-s2">
+          <div class="feedback-label correct-badge">Correct Answer:</div>
+          <div class="feedback-answer correct-badge">{{ question.answer_name }}</div>
+          <p class="body-text mt-s1" style="margin-bottom:0;">{{ question.correct_why }}</p>
+        </div>
+      </div>
+
+      <div class="mt-s4 d-flex justify-content-end">
+        {% if question_num < total %}
+          <a href="{{ url_for('quiz', question_num=question_num+1) }}" class="btn-primary-custom">CONTINUE &rarr;</a>
+        {% else %}
+          <a href="{{ url_for('results') }}" class="btn-primary-custom">SEE RESULTS &rarr;</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

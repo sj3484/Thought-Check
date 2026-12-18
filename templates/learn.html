@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% set progress = progress %}
+{% block title %}Learn — {{ lesson.name }}{% endblock %}
+{% block content %}
+<div class="mb-s2 d-flex justify-content-between align-items-center">
+  <span class="label-pill" style="margin-bottom:0;">Distortion {{ lesson_num }} of {{ total }}</span>
+  <span class="progress-label">{{ progress }}% complete</span>
+</div>
+
+<div class="row gx-4">
+  <!-- Lesson Index Sidebar -->
+  <div class="col-md-3">
+    <div class="sidebar-panel">
+      <p class="section-heading">Learn</p>
+      <ul class="lesson-index">
+        {% for l in all_lessons %}
+        <li data-step="{{ l.id }}" class="{% if l.id == lesson_num %}active{% endif %}">
+          <a href="{{ url_for('learn', lesson_num=l.id) }}">{{ l.name }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+      <hr class="index-divider">
+      <p class="section-heading">Practice</p>
+      <ul class="lesson-index">
+        {% for p in all_practice %}
+        <li data-step="{{ p.id }}">
+          <a href="{{ url_for('practice', practice_num=p.id) }}">{{ p.answer_name }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <!-- Lesson Content -->
+  <div class="col-md-9">
+    <div class="card-main">
+      <div class="content-body">
+        <h2 class="card-subtitle">{{ lesson.name }}</h2>
+
+        <div class="mt-s3">
+          <p class="section-heading">What Is It?</p>
+          <p class="body-text">{{ lesson.what }}</p>
+        </div>
+
+        <div class="mt-s2">
+          <p class="section-heading">Spot the Trigger</p>
+          <p class="body-text" style="background:var(--light-grey);padding:var(--s1) var(--s2);border-radius:6px;">{{ lesson.trigger }}</p>
+        </div>
+
+        <div class="mt-s3">
+          <p class="section-heading">Real Example</p>
+          <p class="section-heading" style="margin-bottom:4px;">Distorted thought:</p>
+          <div class="thought-bubble">{{ lesson.distorted }}</div>
+          <p class="muted-text" style="text-align:center;margin:var(--s1) 0;">↓</p>
+          <p class="section-heading" style="margin-bottom:4px;">Balanced reframe:</p>
+          <div class="reframe-block">{{ lesson.reframe }}</div>
+        </div>
+
+        <div class="takeaway-block mt-s2">
+          <strong>Key Takeaway:</strong>
+          <span class="body-text"> {{ lesson.takeaway }}</span>
+        </div>
+      </div>
+
+      <div class="mt-s4 d-flex justify-content-between align-items-center">
+        {% if lesson_num > 1 %}
+          <a href="{{ url_for('learn', lesson_num=lesson_num-1) }}" class="btn-secondary-custom">&larr; Back</a>
+        {% else %}
+          <a href="{{ url_for('home') }}" class="btn-secondary-custom">&larr; Home</a>
+        {% endif %}
+
+        {% if lesson_num < total %}
+          <a href="{{ url_for('learn', lesson_num=lesson_num+1) }}" class="btn-primary-custom">NEXT &rarr;</a>
+        {% else %}
+          <a href="{{ url_for('practice', practice_num=1) }}" class="btn-primary-custom">PRACTICE &rarr;</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Quiz — Time to Test Yourself{% endblock %}
+{% block content %}
+<div class="card-main mt-s2 text-center" style="max-width:480px;margin-left:auto;margin-right:auto;">
+  <div style="font-size:2.5rem;margin-bottom:var(--s1);">🧠</div>
+  <h2 class="card-subtitle">Time to Test Yourself</h2>
+  <p class="muted-text mt-s1">
+    You'll be provided with three cold scenarios.<br>No definitions visible. No hints. Please choose on your own.
+  </p>
+
+  <div class="mt-s3 mb-s3" style="text-align:left;">
+    <div class="d-flex align-items-center gap-3 mb-s2">
+      <span style="font-size:1.25rem;flex-shrink:0;">📋</span>
+      <span class="body-text">Three questions — one per distortion</span>
+    </div>
+    <div class="d-flex align-items-center gap-3 mb-s2">
+      <span style="font-size:1.25rem;flex-shrink:0;">⏱</span>
+      <span class="body-text">No time pressure — think carefully!</span>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <span style="font-size:1.25rem;flex-shrink:0;">🏆</span>
+      <span class="body-text">View your score at the end</span>
+    </div>
+  </div>
+
+  <a href="{{ url_for('quiz', question_num=1) }}" class="btn-primary-custom">BEGIN QUIZ &rarr;</a>
+</div>
+{% endblock %}

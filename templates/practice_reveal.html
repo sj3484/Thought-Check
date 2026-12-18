@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% set progress = progress %}
+{% block title %}Practice {{ practice_num }} — Answer Reveal{% endblock %}
+{% block content %}
+<div class="mb-s2 d-flex justify-content-between align-items-center">
+  <span class="label-pill" style="margin-bottom:0;">Practice {{ practice_num }} of {{ total }}</span>
+  <span class="progress-label">{{ progress }}% complete</span>
+</div>
+
+<div class="row gx-4">
+  <!-- Index Sidebar -->
+  <div class="col-md-3">
+    <div class="sidebar-panel">
+      <p class="section-heading">Learn</p>
+      <ul class="lesson-index">
+        {% for l in all_lessons %}
+        <li data-step="{{ l.id }}">
+          <a href="{{ url_for('learn', lesson_num=l.id) }}">{{ l.name }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+      <hr class="index-divider">
+      <p class="section-heading">Practice</p>
+      <ul class="lesson-index">
+        {% for p in all_practice %}
+        <li data-step="{{ p.id }}" class="{% if p.id == practice_num %}active{% endif %}">
+          <a href="{{ url_for('practice', practice_num=p.id) }}">{{ p.answer_name }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <!-- Reveal Content -->
+  <div class="col-md-9">
+    <div class="card-main">
+      <div class="content-body">
+        <div class="thought-bubble">{{ practice.scenario }}</div>
+
+        {% if user_chosen %}
+          {% if user_correct %}
+        <div class="feedback-correct mt-s2">
+          <div class="feedback-label correct-badge">Your Answer: {{ user_chosen_name }}</div>
+          <div class="feedback-answer correct-badge">Correct!</div>
+        </div>
+          {% else %}
+        <div class="feedback-wrong mt-s2">
+          <span class="wrong-badge">You chose: {{ user_chosen_name }}</span>
+        </div>
+        <div class="feedback-correct mt-s2">
+          <div class="feedback-label correct-badge">Correct Answer:</div>
+          <div class="feedback-answer correct-badge">{{ practice.answer_name }}</div>
+        </div>
+          {% endif %}
+        {% else %}
+        <div class="feedback-correct mt-s2">
+          <div class="feedback-label correct-badge">Correct Answer:</div>
+          <div class="feedback-answer correct-badge">{{ practice.answer_name }}</div>
+        </div>
+        {% endif %}
+
+        <div class="mt-s2">
+          <p class="section-heading">Why?</p>
+          <p class="body-text">{{ practice.why }}</p>
+        </div>
+      </div>
+
+      <div class="mt-s4 d-flex justify-content-between">
+        <a href="{{ url_for('practice', practice_num=practice_num) }}" class="btn-secondary-custom">&larr; Back</a>
+        {% if practice_num < total %}
+          <a href="{{ url_for('practice', practice_num=practice_num+1) }}" class="btn-primary-custom">NEXT PRACTICE &rarr;</a>
+        {% else %}
+          {% if quiz_resume %}
+            <a href="{{ url_for('quiz', question_num=quiz_resume) }}" class="btn-primary-custom">CONTINUE QUIZ &rarr;</a>
+          {% else %}
+            <a href="{{ url_for('quiz_intro') }}" class="btn-primary-custom">START QUIZ &rarr;</a>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
